@@ -1,3 +1,9 @@
+import torch
+import torch.nn as nn
+
+from TTMultiheadAttention import TTMultiheadAttention
+
+
 class DASR(nn.Module):
     def __init__(self, batch_size, input_dim, enc_in, rank, seq_len, pred_len, patch_len, nhead, dropout, hidden_dim):
         super(DASR, self).__init__()
