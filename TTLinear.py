@@ -1,3 +1,8 @@
+import torch
+import torch.nn as nn
+from tensorly.decomposition import matrix_product_state
+
+
 class TTLinear(nn.Module):
     def __init__(self, input_dim, rank):
         super(TTLinear, self).__init__()

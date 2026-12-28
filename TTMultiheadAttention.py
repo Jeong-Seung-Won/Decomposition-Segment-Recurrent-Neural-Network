@@ -1,3 +1,10 @@
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+from TTLinear import TTLinear
+
+
 class TTMultiheadAttention(nn.Module):
     def __init__(self, input_dim, rank, num_heads, dropout_rate=0.1):
         super(TTMultiheadAttention, self).__init__()
@@ -28,7 +35,7 @@ class TTMultiheadAttention(nn.Module):
         attention = torch.matmul(attention.permute(0, 1, 4, 3, 2), br.permute(0, 2, 1))
         attention = attention / torch.sqrt(torch.tensor(self.head_dim, dtype = torch.float32))
         attention = F.softmax(attention, dim = -1)
-        out = torch.matmul(attention, cr.permute(2, 1, 0)).to(device)
+        out = torch.matmul(attention, cr.permute(2, 1, 0))
         out = out.permute(2, 1, 4, 0, 3)
         out = out.reshape(size)
         out = out.sum(dim = 0).view(query.shape)
